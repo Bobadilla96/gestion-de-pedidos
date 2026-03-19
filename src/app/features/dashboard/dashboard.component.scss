@@ -1,0 +1,133 @@
+:host {
+  display: block;
+}
+
+.dashboard-page {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.dashboard-page h1 {
+  margin: 0;
+}
+
+.dashboard-page p {
+  color: #64748b;
+  margin: 0.35rem 0 0;
+}
+
+.kpi-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.kpi-card {
+  border-radius: 14px;
+  padding: 0.9rem;
+}
+
+.kpi-card strong {
+  display: block;
+  font-size: 1.55rem;
+  margin-top: 0.6rem;
+}
+
+.kpi-head {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.icon-pill {
+  background: rgba(15, 23, 42, 0.08);
+  border-radius: 8px;
+  color: #334155;
+  display: inline-grid;
+  font-size: 0.68rem;
+  font-weight: 700;
+  height: 1.55rem;
+  letter-spacing: 0.04em;
+  place-items: center;
+  width: 1.85rem;
+}
+
+.kpi-card.blue {
+  background: linear-gradient(145deg, #eef6ff, #ffffff);
+}
+
+.kpi-card.green {
+  background: linear-gradient(145deg, #edfdf5, #ffffff);
+}
+
+.kpi-card.amber {
+  background: linear-gradient(145deg, #fffbeb, #ffffff);
+}
+
+.kpi-card.indigo {
+  background: linear-gradient(145deg, #eef2ff, #ffffff);
+}
+
+.recent-orders {
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.recent-orders table {
+  border: 1px solid #e5e7eb;
+  border-collapse: separate;
+  border-radius: 12px;
+  border-spacing: 0;
+  margin-top: 1rem;
+  overflow: hidden;
+  width: 100%;
+}
+
+.recent-orders th,
+.recent-orders td {
+  border-bottom: 1px solid #eef2f7;
+  padding: 0.65rem 0.55rem;
+  text-align: left;
+}
+
+.recent-orders th {
+  background: #f8fafc;
+  color: #4b5563;
+  font-size: 0.79rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.status-badge {
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  text-transform: capitalize;
+}
+
+.status-warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-accent {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.status-primary {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-muted {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.empty-state {
+  color: #6b7280;
+  margin-top: 1rem;
+}

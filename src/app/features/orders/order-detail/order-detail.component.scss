@@ -1,0 +1,170 @@
+:host {
+  display: block;
+}
+
+.order-detail-page {
+  display: grid;
+  gap: 1rem;
+}
+
+.header-row {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.header-row h1 {
+  margin: 0;
+}
+
+.header-row p {
+  color: #64748b;
+  margin: 0.25rem 0 0;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.status-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.status-badge {
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.24rem 0.68rem;
+}
+
+.status-warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-accent {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.status-primary {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-muted {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.timeline {
+  display: grid;
+  gap: 0.55rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 1rem;
+}
+
+.timeline-step {
+  align-items: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  color: #64748b;
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.45rem 0.55rem;
+}
+
+.timeline-step.reached {
+  border-color: #93c5fd;
+}
+
+.timeline-step.current {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1e3a8a;
+}
+
+.dot {
+  background: #94a3b8;
+  border-radius: 50%;
+  height: 8px;
+  width: 8px;
+}
+
+.timeline-step.current .dot {
+  background: #2563eb;
+}
+
+.transition-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.table-wrap {
+  margin-top: 0.75rem;
+  overflow-x: auto;
+}
+
+.items-table {
+  border: 1px solid #e5e7eb;
+  border-collapse: separate;
+  border-radius: 12px;
+  border-spacing: 0;
+  overflow: hidden;
+  width: 100%;
+}
+
+.items-table th,
+.items-table td {
+  border-bottom: 1px solid #eef2f7;
+  padding: 0.65rem 0.55rem;
+  text-align: left;
+}
+
+.items-table th {
+  background: #f8fafc;
+  color: #4b5563;
+  font-size: 0.79rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.total-row {
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+}
+
+.notes {
+  margin-top: 0.8rem;
+}
+
+.notes h3 {
+  margin: 0 0 0.35rem;
+}
+
+.notes p {
+  color: #475569;
+  margin: 0;
+}
+
+@media (max-width: 980px) {
+  .timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .header-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

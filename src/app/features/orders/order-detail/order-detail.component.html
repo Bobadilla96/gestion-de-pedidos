@@ -1,0 +1,87 @@
+<section class="order-detail-page" *ngIf="order$ | async as order; else notFoundTpl">
+  <header class="header-row">
+    <div>
+      <h1>{{ order.id }}</h1>
+      <p>{{ order.client }} - {{ order.clientEmail }}</p>
+    </div>
+
+    <div class="header-actions">
+      <a class="btn-secondary" routerLink="/pedidos">Volver</a>
+      <a class="btn-primary" [routerLink]="['/pedidos', order.id, 'editar']">Editar</a>
+    </div>
+  </header>
+
+  <section class="panel p-4">
+    <div class="status-row">
+      <span class="status-badge" [ngClass]="badgeClass(order.status)">{{ statusText(order.status) }}</span>
+      <small>Creado: {{ order.createdAt | date: 'dd/MM/yyyy HH:mm' }}</small>
+      <small>Actualizado: {{ order.updatedAt | date: 'dd/MM/yyyy HH:mm' }}</small>
+    </div>
+
+    <div class="timeline">
+      <div
+        class="timeline-step"
+        *ngFor="let status of allStatuses"
+        [class.current]="isCurrent(order, status)"
+        [class.reached]="isReached(order, status)"
+      >
+        <span class="dot"></span>
+        <strong>{{ statusText(status) }}</strong>
+      </div>
+    </div>
+
+    <div class="transition-actions" *ngIf="order.status !== 'entregado' && order.status !== 'cancelado'">
+      <button
+        class="btn-secondary"
+        *ngFor="let status of allStatuses"
+        [disabled]="!canTransition(order, status)"
+        (click)="changeStatus(order, status)"
+      >
+        {{ statusText(status) }}
+      </button>
+    </div>
+  </section>
+
+  <section class="panel p-4">
+    <h2>Items</h2>
+
+    <div class="table-wrap">
+      <table class="items-table">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of order.items">
+            <td>{{ item.productName }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.unitPrice | currency: 'USD' }}</td>
+            <td>{{ subtotal(item.quantity, item.unitPrice) | currency: 'USD' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="total-row">
+      <span>Total</span>
+      <strong>{{ order.total | currency: 'USD' }}</strong>
+    </div>
+
+    <div class="notes" *ngIf="order.notes">
+      <h3>Notas</h3>
+      <p>{{ order.notes }}</p>
+    </div>
+  </section>
+</section>
+
+<ng-template #notFoundTpl>
+  <section class="panel p-4">
+    <h1>Pedido no encontrado</h1>
+    <p>El pedido solicitado no existe o fue eliminado.</p>
+    <a class="btn-primary mt-2" routerLink="/pedidos">Volver a pedidos</a>
+  </section>
+</ng-template>

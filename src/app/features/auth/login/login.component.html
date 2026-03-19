@@ -1,0 +1,37 @@
+﻿<section class="grid min-h-dvh place-items-center bg-slate-100 px-4 py-10">
+  <div class="w-full max-w-md panel p-6">
+    <div class="mb-6">
+      <h1 class="text-2xl font-semibold">Gestion de Pedidos</h1>
+      <p class="mt-1 text-sm text-slate-500">Inicia sesion para acceder al panel.</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="submit()" class="space-y-4">
+      <div>
+        <label class="label">Email</label>
+        <input class="input" type="email" formControlName="email" placeholder="admin@demo.com" />
+        <p class="mt-1 text-xs text-rose-600" *ngIf="emailControl.hasError('required')">El email es obligatorio.</p>
+        <p class="mt-1 text-xs text-rose-600" *ngIf="emailControl.hasError('email')">Formato invalido.</p>
+      </div>
+
+      <div>
+        <label class="label">Password</label>
+        <input class="input" type="password" formControlName="password" placeholder="******" />
+        <p class="mt-1 text-xs text-rose-600" *ngIf="passwordControl.hasError('required')">El password es obligatorio.</p>
+        <p class="mt-1 text-xs text-rose-600" *ngIf="passwordControl.hasError('minlength')">Minimo 6 caracteres.</p>
+      </div>
+
+      <p class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+      <button type="submit" class="btn-primary w-full" [disabled]="loading">
+        {{ loading ? 'Ingresando...' : 'Ingresar' }}
+      </button>
+    </form>
+
+    <div class="mt-6 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
+      <p><span class="font-semibold">Admin:</span> admin&#64;demo.com / admin123</p>
+      <p><span class="font-semibold">Vendedor:</span> vendedor&#64;demo.com / vendedor123</p>
+    </div>
+  </div>
+</section>

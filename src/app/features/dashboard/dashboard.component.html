@@ -1,0 +1,53 @@
+<section class="dashboard-page">
+  <header>
+    <h1>Dashboard</h1>
+    <p>Resumen operativo de pedidos y performance comercial.</p>
+  </header>
+
+  <div class="kpi-grid" *ngIf="cards$ | async as cards">
+    <article *ngFor="let card of cards" class="panel kpi-card" [ngClass]="card.tone">
+      <div class="kpi-head">
+        <span class="icon-pill">
+          <app-ui-icon [name]="card.icon" [size]="13"></app-ui-icon>
+        </span>
+        <span>{{ card.title }}</span>
+      </div>
+      <strong *ngIf="card.title !== 'Ingresos' && card.title !== 'Tasa completado'">{{ card.value$ | async }}</strong>
+      <strong *ngIf="card.title === 'Ingresos'">{{ (card.value$ | async) ?? 0 | currency: 'USD' }}</strong>
+      <strong *ngIf="card.title === 'Tasa completado'">{{ (card.value$ | async) ?? 0 | number: '1.0-1' }}%</strong>
+    </article>
+  </div>
+
+  <section class="panel recent-orders">
+    <h2>Ultimos 5 pedidos</h2>
+
+    <div *ngIf="recentOrders$ | async as recentOrders; else noOrders">
+      <table *ngIf="recentOrders.length; else noOrders">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Total</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of recentOrders">
+            <td>{{ order.id }}</td>
+            <td>{{ order.client }}</td>
+            <td>{{ order.total | currency: 'USD' }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="getStatusClass(order.status)">
+                {{ order.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #noOrders>
+      <p class="empty-state">No hay pedidos para mostrar.</p>
+    </ng-template>
+  </section>
+</section>

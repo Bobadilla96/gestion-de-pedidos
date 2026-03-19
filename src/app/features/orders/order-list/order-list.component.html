@@ -1,0 +1,180 @@
+﻿<section class="space-y-4">
+  <header class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold">Pedidos</h1>
+      <p class="mt-1 text-sm text-slate-500">Gestion completa de pedidos de clientes.</p>
+    </div>
+    <button type="button" class="btn-primary" (click)="goToNewOrder()">+ Nuevo pedido</button>
+  </header>
+
+  <div class="panel p-4">
+    <form [formGroup]="filterForm" class="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+      <div>
+        <label class="label">Estado</label>
+        <select class="input" formControlName="status">
+          <option value="all">Todos</option>
+          <option value="pendiente">Pendiente</option>
+          <option value="en_proceso">En proceso</option>
+          <option value="entregado">Entregado</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="label">Buscar</label>
+        <input class="input" type="text" formControlName="search" placeholder="ORD-001 / Empresa ABC" />
+      </div>
+
+      <div>
+        <label class="label">Desde</label>
+        <input class="input" type="date" formControlName="dateFrom" />
+      </div>
+
+      <div>
+        <label class="label">Hasta</label>
+        <input class="input" type="date" formControlName="dateTo" />
+      </div>
+
+      <div class="flex items-end">
+        <button type="button" class="btn-secondary w-full" (click)="clearFilters()">Limpiar filtros</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="panel overflow-hidden">
+    <div class="flex flex-col gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h3 class="text-sm font-semibold">Listado de pedidos</h3>
+        <p class="text-xs text-slate-500">Total filtrado: {{ totalResults() }}</p>
+      </div>
+      <p class="text-xs text-slate-500" *ngIf="pageSummary().total > 0">
+        Mostrando {{ pageSummary().from }} - {{ pageSummary().to }} de {{ pageSummary().total }}
+      </p>
+    </div>
+
+    <div class="overflow-x-auto" *ngIf="!(loading$ | async); else loadingTpl">
+      <table class="min-w-[920px] w-full text-sm">
+        <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <tr>
+            <th class="px-4 py-3">
+              <button type="button" class="inline-flex items-center gap-1.5" (click)="toggleSort('id')">
+                <span>ID</span>
+                <span class="inline-flex flex-col leading-[0.65] text-[9px]">
+                  <span [ngClass]="sortIndicator('id') === 'asc' ? 'text-slate-800' : 'text-slate-300'">&#9650;</span>
+                  <span [ngClass]="sortIndicator('id') === 'desc' ? 'text-slate-800' : 'text-slate-300'">&#9660;</span>
+                </span>
+              </button>
+            </th>
+            <th class="px-4 py-3">
+              <button type="button" class="inline-flex items-center gap-1.5" (click)="toggleSort('client')">
+                <span>Cliente</span>
+                <span class="inline-flex flex-col leading-[0.65] text-[9px]">
+                  <span [ngClass]="sortIndicator('client') === 'asc' ? 'text-slate-800' : 'text-slate-300'">&#9650;</span>
+                  <span [ngClass]="sortIndicator('client') === 'desc' ? 'text-slate-800' : 'text-slate-300'">&#9660;</span>
+                </span>
+              </button>
+            </th>
+            <th class="px-4 py-3">
+              <button type="button" class="inline-flex items-center gap-1.5" (click)="toggleSort('total')">
+                <span>Total</span>
+                <span class="inline-flex flex-col leading-[0.65] text-[9px]">
+                  <span [ngClass]="sortIndicator('total') === 'asc' ? 'text-slate-800' : 'text-slate-300'">&#9650;</span>
+                  <span [ngClass]="sortIndicator('total') === 'desc' ? 'text-slate-800' : 'text-slate-300'">&#9660;</span>
+                </span>
+              </button>
+            </th>
+            <th class="px-4 py-3">
+              <button type="button" class="inline-flex items-center gap-1.5" (click)="toggleSort('status')">
+                <span>Estado</span>
+                <span class="inline-flex flex-col leading-[0.65] text-[9px]">
+                  <span [ngClass]="sortIndicator('status') === 'asc' ? 'text-slate-800' : 'text-slate-300'">&#9650;</span>
+                  <span [ngClass]="sortIndicator('status') === 'desc' ? 'text-slate-800' : 'text-slate-300'">&#9660;</span>
+                </span>
+              </button>
+            </th>
+            <th class="px-4 py-3">
+              <button type="button" class="inline-flex items-center gap-1.5" (click)="toggleSort('createdAt')">
+                <span>Fecha</span>
+                <span class="inline-flex flex-col leading-[0.65] text-[9px]">
+                  <span [ngClass]="sortIndicator('createdAt') === 'asc' ? 'text-slate-800' : 'text-slate-300'">&#9650;</span>
+                  <span [ngClass]="sortIndicator('createdAt') === 'desc' ? 'text-slate-800' : 'text-slate-300'">&#9660;</span>
+                </span>
+              </button>
+            </th>
+            <th class="px-4 py-3">Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr class="border-t border-slate-100 hover:bg-slate-50" *ngFor="let order of visibleOrders()">
+            <td class="px-4 py-3 font-semibold text-slate-700">{{ order.id }}</td>
+            <td class="px-4 py-3">
+              <p class="font-medium text-slate-800">{{ order.client }}</p>
+              <p class="text-xs text-slate-500">{{ order.clientEmail }}</p>
+            </td>
+            <td class="px-4 py-3 font-semibold">{{ order.total | currency: 'USD' }}</td>
+            <td class="px-4 py-3">
+              <span class="rounded-full px-2.5 py-1 text-xs font-semibold" [ngClass]="statusClass(order.status)">
+                {{ label(order.status) }}
+              </span>
+            </td>
+            <td class="px-4 py-3">{{ order.createdAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td class="px-4 py-3">
+              <div class="flex gap-2">
+                <button type="button" class="btn-secondary !px-2 !py-1" (click)="goToDetail(order.id)">
+                  <app-ui-icon name="eye" [size]="13"></app-ui-icon>
+                  Ver
+                </button>
+                <button type="button" class="btn-secondary !px-2 !py-1" (click)="goToEdit(order.id)">
+                  <app-ui-icon name="edit" [size]="13"></app-ui-icon>
+                  Editar
+                </button>
+                <button type="button" class="btn-secondary !px-2 !py-1 !text-rose-700 !border-rose-200" (click)="delete(order)">
+                  <app-ui-icon name="delete" [size]="13"></app-ui-icon>
+                  Eliminar
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="visibleOrders().length === 0">
+            <td class="px-4 py-8 text-center text-sm italic text-slate-500" colspan="6">No hay resultados con los filtros actuales.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="flex flex-col gap-3 border-t border-slate-200 bg-slate-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center gap-2 text-sm text-slate-600">
+        <span>Filas por pagina:</span>
+        <select class="input !w-auto !py-1.5" [value]="pageSize()" (change)="onPageSizeChange($any($event.target).value)">
+          <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
+        </select>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" class="btn-secondary !px-3 !py-1.5" (click)="previousPage()" [disabled]="pageIndex() === 0">
+          Anterior
+        </button>
+        <span class="text-sm text-slate-600">
+          Pagina {{ pageSummary().total === 0 ? 0 : pageIndex() + 1 }} / {{ pageSummary().maxPage + 1 }}
+        </span>
+        <button
+          type="button"
+          class="btn-secondary !px-3 !py-1.5"
+          (click)="nextPage()"
+          [disabled]="pageIndex() >= pageSummary().maxPage"
+        >
+          Siguiente
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #loadingTpl>
+    <div class="grid place-items-center gap-2 py-10 text-sm text-slate-500">
+      <span class="h-6 w-6 animate-spin rounded-full border-2 border-slate-300 border-t-slate-700"></span>
+      <p>Cargando pedidos...</p>
+    </div>
+  </ng-template>
+</section>
